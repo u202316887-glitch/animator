@@ -1,0 +1,23 @@
+Extension: Color Challenge mode
+
+I turned the animator into a small drawing game. In Challenge mode, the app shows
+the user a target pattern and color, such as "draw a blue square" or "draw an
+orange star", and the user writes a draw function that reproduces it. A Check
+button compares what they drew with a hidden target. If it matches, the app says
+so; if not, it says whether the shape is wrong, the color is wrong, or they drew
+extra lines. There are six challenges, from a single red line up to a
+five-pointed star, and each one opens its own saved drawing, so a user's attempt
+is still there when they come back. A "Show outline" checkbox draws the target
+as a faint trace for beginners, and turning it off makes the challenge harder.
+
+To support this, the language gets colors. I added a ColorLine(start, end, color)
+variant to Shape, instead of adding a field to Line, so Point, Line, Path, and the
+existing tests and drawings are unchanged. I also added built-in color names (red,
+yellow, green, blue, purple, white, orange) that stand for palette indices, so a
+drawing can choose its own colors instead of the app cycling through them.
+
+The checker lives in a new file, challenge.gleam. It samples eleven points along
+every target line and every line the user drew. It measures how much of the target
+the user covered and how much of the user's drawing lies on the target, allowing a
+small tolerance, first ignoring color and then requiring the same color. Comparing
+those two measurements gives the specific feedback message.
